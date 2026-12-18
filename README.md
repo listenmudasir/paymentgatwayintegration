@@ -1,15 +1,15 @@
 # Helping Hands
 
-Mudasir Hussain Bhat presented this payment gateway project online with **The Sparks Foundation**. The original presentation used Razorpay in test mode. The public demo now runs entirely in the browser, with no payment provider, payment credentials or money transfers.
+Mudasir Hussain Bhat presented this payment gateway project online with **The Sparks Foundation**. It uses the original **Razorpay Payment Button** in [Test Mode](https://razorpay.com/blog/how-to-accept-payments-online/). No real donations are collected.
 
-[Open the live demo](https://listenmudasir.github.io/paymentgatwayintegration/) · [View the mobile layout](docs/mobile.png)
+[Open the live demo](https://listenmudasir.github.io/paymentgatwayintegration/) · [View the mobile layout](docs/mobile.png) · [See the Razorpay test checkout](docs/checkout.png)
 
 [![Helping Hands home page with children flying a kite in Hyderabad](docs/desktop.png)](https://listenmudasir.github.io/paymentgatwayintegration/)
 
 ## Try the flow
 
-1. Select **Try the demo** and choose a sample amount.
-2. Select **Simulate payment**. The result shows the sample amount and an actual charge of ₹0.
+1. Select **Try the demo**. The site checks the original button’s mode with Razorpay.
+2. Select **Donate Now** to open Razorpay’s hosted checkout. Check the **Test Mode** label and use only test details. Close the panel to leave without submitting anything.
 3. Choose **Spread the word** to copy the page link, or **Contact** to draft a message in your email app.
 
 ## Run locally
@@ -20,7 +20,7 @@ From the repository root, start a static server and open [localhost](http://loca
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-There is no build step. The simulation works offline once the page has loaded.
+There is no build step. The gateway requires internet access. The site keeps checkout hidden if the button preferences are unavailable, the mode is unknown, or Razorpay reports live mode.
 
 ## Implementation
 
@@ -29,7 +29,7 @@ There is no build step. The simulation works offline once the page has loaded.
 | [index.html](index.html) | Landing page, demo panel and share dialog |
 | [More_Pages](More_Pages/) | About page and contact form |
 | [style.css](style.css) | Responsive layouts, typography and keyboard focus |
-| [site.js](site.js) | Local simulation, clipboard fallback and email drafts |
+| [site.js](site.js) | Test mode check, Razorpay widget, clipboard fallback and email drafts |
 
 The site has no payment verification backend or email delivery service. The contact form opens a draft addressed to the project's existing example address. Confirm the recipient before sending a message.
 

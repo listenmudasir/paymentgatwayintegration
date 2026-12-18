@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://checkout.razorpay.com https://cdn.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.razorpay.com; connect-src https://api.razorpay.com https://*.razorpay.com; frame-src https://razorpay.com https://*.razorpay.com; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A payment gateway demonstration presented online with The Sparks Foundation. No real payments are accepted.">
   <title>Home · Helping Hands</title>
   <link rel="icon" href="images/mark.svg">
-  <link rel="stylesheet" href="style.css?v=local1">
-  <script defer src="site.js?v=local1"></script>
+  <link rel="stylesheet" href="style.css?v=rzp-test2">
+  <script defer src="site.js?v=rzp-test2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,29 +22,18 @@
     <div class="copy">
       <div class="eyebrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.6"/></svg> Hyderabad, India</div>
       <h1 id="title">Small acts.<br>Brighter <span>days.<svg viewBox="0 0 220 23" aria-hidden="true"><path fill="#ffbc39" d="M1 18Q67 -6 214 6Q220 9 216 12Q105 8 4 23Z"/></svg></span></h1>
-      <p>Explore a simulated donation checkout presented online with <b>The Sparks Foundation</b>.</p>
+      <p>Explore the Razorpay payment gateway integration presented online with <b>The Sparks Foundation</b>.</p>
       <div class="actions">
         <a class="button" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Try the demo</a>
         <a class="text-link" href="More_Pages/about.html">Our story <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <div class="note">Demo only · No payment details or real charges</div>
+      <div class="note">Razorpay Test Mode · No real money is transferred</div>
       <section id="donate" aria-labelledby="demo-title" tabindex="-1">
-        <h2 id="demo-title">Checkout demo</h2>
-        <p>Choose a sample amount. This simulation runs in your browser and cannot charge you.</p>
-        <div id="steps" hidden>
-          <fieldset>
-            <legend>Sample donation</legend>
-            <div class="amounts">
-              <label><input type="radio" name="sample" value="100" checked>₹100</label>
-              <label><input type="radio" name="sample" value="250">₹250</label>
-              <label><input type="radio" name="sample" value="500">₹500</label>
-            </div>
-          </fieldset>
-          <button type="button" class="button" id="simulate">Simulate payment</button>
-        </div>
+        <h2 id="demo-title">Razorpay checkout</h2>
+        <p>Use test details only. Look for <b>Test Mode</b> in Razorpay before continuing. Never enter real payment details.</p>
         <p id="status" role="status"></p>
-        <button type="button" class="cancel" id="again" hidden>Try again</button>
-        <noscript>Enable JavaScript to run the simulation.</noscript>
+        <form id="checkout" hidden></form>
+        <noscript>Enable JavaScript to verify Razorpay Test Mode.</noscript>
         <a href="#main" class="cancel">Close</a>
       </section>
     </div>

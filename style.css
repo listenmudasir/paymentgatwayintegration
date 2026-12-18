@@ -66,16 +66,7 @@ form p,dialog p,#donate p {font-size:15px}
 #donate {display:none;margin-top:24px;max-width:480px;scroll-margin-top:60px}
 #donate:target {display:block}
 #donate .cancel {display:inline-block;font-size:15px;margin-top:12px}
-#donate fieldset {border:0;padding:0;margin:0 0 18px;min-width:0}
-#donate legend {font-weight:700;padding:0}
-.amounts {display:flex;gap:8px;margin-top:10px}
-.amounts label {cursor:pointer;border:1px solid #86a198;border-radius:12px;margin:0;flex:1;padding:10px 2px;text-align:center;font-size:16px}
-.amounts input {width:auto;display:inline;margin:0 4px 0 0;padding:0;accent-color:var(--ink)}
-.amounts label:has(:checked) {background:var(--mint);border-color:var(--ink)}
-#donate [hidden] {display:none}
-#donate .button {width:100%;padding:14px 8px}
-#donate #again {margin-right:24px}
-#donate #status {font-weight:700;background:var(--mint);padding:16px;border-radius:12px}
+#checkout {min-height:46px}
 @media(max-width:1100px){
   .wrap {width:90%}
   .choices>* {gap:11px;font-size:14px}
@@ -121,3 +112,20 @@ form p,dialog p,#donate p {font-size:15px}
   .choices>* {padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Reserve space for Razorpay's own mode badge above the full-screen frame. */
+.razorpay-payment-form-container .razorpay-backdrop .test-mode-badge {
+  inset:0 0 auto;
+  width:100%;
+  height:32px;
+  padding:0;
+  border:0;
+  transform:none;
+  background:var(--ink);
+  font:700 15px/32px DM,sans-serif;
+}
+.razorpay-payment-form-container iframe.razorpay-payment-form-frame {
+  top:32px;
+  min-height:0 !important;
+  height:calc(100% - 32px);
+}
