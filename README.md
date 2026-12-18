@@ -34,3 +34,17 @@ There is no build step. The gateway requires internet access. The site keeps che
 The site has no payment verification backend or email delivery service. The contact form opens a draft addressed to the project's existing example address. Confirm the recipient before sending a message.
 
 The kite illustration was generated for this project. The locally hosted typefaces are [Fraunces](fonts/fraunces-LICENSE.txt) and [DM Sans](fonts/dm-sans-LICENSE.txt), both under the SIL Open Font License.
+
+## Test the checkout guard
+
+The browser tests run the site's JavaScript with intercepted requests. They verify that the widget stays hidden in live mode, when the mode is missing or malformed, when the provider is unreachable, or when the widget disagrees with the mode check. They also check that reopening the panel loads the verified button only once.
+
+Run these commands in a Python virtual environment from the repository root.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/test_checkout.py -v
+```
+
+If Chromium is already installed, set `CHROMIUM_PATH` to its executable path and skip the browser download. The tests use a stand-in for Razorpay and never submit a payment.
