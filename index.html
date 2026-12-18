@@ -2,37 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Helping Hands, a demonstration of a donation website for Hyderabad using Razorpay in test mode.">
+  <meta name="description" content="A payment gateway demonstration presented online with The Sparks Foundation. No real payments are accepted.">
   <title>Home · Helping Hands</title>
   <link rel="icon" href="images/mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=local1">
+  <script defer src="site.js?v=local1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="index.html"><img width="46" height="45" src="images/mark.svg" alt="">Helping Hands</a>
   <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="More_Pages/about.html">About us</a><a href="More_Pages/contact.html">Contact</a></nav>
-  <a class="button compact" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Donate</a>
+  <a class="button compact" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Demo</a>
 </header>
 <main id="main">
   <section class="wrap hero" aria-labelledby="title">
     <div class="copy">
       <div class="eyebrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.6"/></svg> Hyderabad, India</div>
       <h1 id="title">Small acts.<br>Brighter <span>days.<svg viewBox="0 0 220 23" aria-hidden="true"><path fill="#ffbc39" d="M1 18Q67 -6 214 6Q220 9 216 12Q105 8 4 23Z"/></svg></span></h1>
-      <p>Helping Hands brings people together to support children and families in need across Hyderabad.</p>
+      <p>Explore a simulated donation checkout presented online with <b>The Sparks Foundation</b>.</p>
       <div class="actions">
-        <a class="button" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Donate now</a>
+        <a class="button" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Try the demo</a>
         <a class="text-link" href="More_Pages/about.html">Our story <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <div class="note">Razorpay test mode · No real money is transferred</div>
-      <section id="donate" aria-label="Test donation" tabindex="-1">
-        <h2>Try a test donation</h2>
-        <p>Use test details only. Razorpay will open the demo checkout.</p>
-        <form id="checkout"></form>
+      <div class="note">Demo only · No payment details or real charges</div>
+      <section id="donate" aria-labelledby="demo-title" tabindex="-1">
+        <h2 id="demo-title">Checkout demo</h2>
+        <p>Choose a sample amount. This simulation runs in your browser and cannot charge you.</p>
+        <div id="steps" hidden>
+          <fieldset>
+            <legend>Sample donation</legend>
+            <div class="amounts">
+              <label><input type="radio" name="sample" value="100" checked>₹100</label>
+              <label><input type="radio" name="sample" value="250">₹250</label>
+              <label><input type="radio" name="sample" value="500">₹500</label>
+            </div>
+          </fieldset>
+          <button type="button" class="button" id="simulate">Simulate payment</button>
+        </div>
         <p id="status" role="status"></p>
-        <noscript>Enable JavaScript to load the test button.</noscript>
+        <button type="button" class="cancel" id="again" hidden>Try again</button>
+        <noscript>Enable JavaScript to run the simulation.</noscript>
         <a href="#main" class="cancel">Close</a>
       </section>
     </div>
@@ -40,7 +52,7 @@
   </section>
   <section class="band" aria-label="Explore Helping Hands">
     <div class="wrap choices">
-      <a href="More_Pages/about.html"><img src="images/sprout.svg" alt=""><span><strong>Our mission</strong>Learn about Helping Hands</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="More_Pages/about.html"><img src="images/sprout.svg" alt=""><span><strong>About the demo</strong>Learn about Helping Hands</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <button type="button" id="share" aria-haspopup="dialog"><img src="images/plane.svg" alt=""><span><strong>Spread the word</strong>Share this page with a friend</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       <a href="More_Pages/contact.html"><img src="images/letter.svg" alt=""><span><strong>Get in touch</strong>Send us a message</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
@@ -58,7 +70,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>Helping Hands · Razorpay test project</span>
+    <span>Online presentation with The Sparks Foundation</span>
     <span>Designed by <a href="https://github.com/listenmudasir">Mudasir Hussain Bhat</a></span>
   </div>
 </footer>

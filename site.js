@@ -1,36 +1,32 @@
-// Load the third-party widget only when a visitor asks to try the demo.
-const checkout = document.querySelector('#checkout');
-function showCheckout() {
-  if (!checkout || location.hash !== '#donate') return;
-  document.querySelector('#donate').focus();
-  if (checkout.querySelector('script')) return;
+// Presentation only. Sample amounts stay in this page and are never submitted.
+const demo = document.querySelector('#donate');
+if (demo) {
+  const steps = demo.querySelector('#steps');
+  const again = demo.querySelector('#again');
+  const status = demo.querySelector('#status');
+  const simulate = demo.querySelector('#simulate');
 
-  const status = document.querySelector('#status');
-  status.textContent = 'Loading Razorpay…';
-  const script = document.createElement('script');
-  script.src = 'https://checkout.razorpay.com/v1/payment-button.js';
-  script.dataset.payment_button_id = 'pl_GaIl3k4bWxETSQ';
-
-  function unavailable() {
-    status.textContent = 'Checkout could not load. Check your connection and refresh this page to try again.';
-  }
-  const timeout = setTimeout(unavailable, 12000);
-  const observer = new MutationObserver(() => {
-    if (!checkout.querySelector('.PaymentButton')) return;
-    clearTimeout(timeout);
+  function resetDemo() {
     status.textContent = '';
-    observer.disconnect();
+    again.hidden = true;
+    steps.hidden = false;
+    demo.querySelector('input').checked = true;
+  }
+
+  simulate.addEventListener('click', () => {
+    const amount = demo.querySelector('input:checked').value;
+    steps.hidden = true;
+    status.textContent = 'Simulation complete. Sample amount ₹' + amount + '. Actual charge ₹0. No money was transferred.';
+    again.hidden = false;
+    again.focus();
   });
-  observer.observe(checkout, {childList:true, subtree:true});
-  script.onerror = () => {
-    clearTimeout(timeout);
-    observer.disconnect();
-    unavailable();
-  };
-  checkout.append(script);
+  again.addEventListener('click', () => {
+    resetDemo();
+    demo.querySelector('input').focus();
+  });
+  window.addEventListener('hashchange', resetDemo);
+  resetDemo();
 }
-window.addEventListener('hashchange', showCheckout);
-showCheckout();
 
 const share = document.querySelector('#share');
 if (share) {
