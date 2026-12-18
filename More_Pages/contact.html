@@ -1,66 +1,46 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>About US</title>
-        <style rel="stylesheet">
-            @media only screen and (max-width: 786px) {}
-            .container {
-                margin:auto;
-                width:500px;
-            }
-            h1 {
-                font-size:3rem;
-                font-weight:bold;
-            }
-            .mobNemail {
-                color:orangered;
-                font-weight:bold;
-                font-family:Arial;
-                width:95%;
-                font-size:25px;
-            }
-            .DropQuery {
-                color:white;
-                font-weight:bold;
-                font-family:Arial;
-                width:95%;
-                font-size:20px;
-                text-align:center;
-                background-color:grey;
-            }
-            table {
-                font-weight:bold;
-                height:50vh;
-                width:100%;
-            }
-            input[name='field'] {
-                font-size:15px;
-                width:90%;
-                height:25%;
-            }
-            input[type='button'] {
-                font-size:20px;
-            }
-            p a {
-                text-decoration:none;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-        <h1>Contact Us</h1>
-        <p class="mobNemail">
-            President : <a href="#"> &nbsp Mudasir Hussain</a><br>
-            Mobile: <a href="tel:+91 123456789"> &nbsp +91 123456789</a><br>
-            Email: <a href="mailto:support@helpinghands.com" >&nbsp&nbsp :support@helpinghands.com</a>
-        </p><br>
-        <p class="DropQuery">OR Drop a Query below</p>
-        <table>
-            <tr><td>Name: </td><td><input type="name" name="field" placeholder="john"></td></tr>
-            <tr><td>Mob. No.: </td><td><input type="number" name="field" placeholder="Ex, 1234567890"></td></tr>
-            <tr><td>Email: </td><td><input type="email" name="field" placeholder="john@mail.com"></td></tr>
-            <tr><td></td><td><input type="button" value="Submit" id=""></td></tr>
-        </table>
-        </div>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Helping Hands, a demonstration of a donation website for Hyderabad using Razorpay in test mode.">
+  <title>Contact · Helping Hands</title>
+  <link rel="icon" href="../images/mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="../index.html"><img width="46" height="45" src="../images/mark.svg" alt="">Helping Hands</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="../More_Pages/about.html">About us</a><a href="../More_Pages/contact.html" aria-current="page">Contact</a></nav>
+  <a class="button compact" href="../index.html#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Donate</a>
+</header>
+<main id="main">
+  <section class="wrap hero inner">
+    <div class="copy">
+      <img width="102" height="94" src="../images/letter.svg" alt="">
+      <h1>Get in touch</h1>
+      <p>Have a question about the donation demo? Write to Helping Hands or visit <a class="inline" href="https://github.com/listenmudasir/paymentgatwayintegration">the project on GitHub</a>.</p>
+      <a class="inline" href="mailto:support@helpinghands.com">support@helpinghands.com</a>
+    </div>
+    <form class="contact" action="mailto:support@helpinghands.com" method="post" enctype="text/plain">
+      <h2>Write a message</h2>
+      <label for="subject">Subject</label>
+      <input name="subject" id="subject" maxlength="96" required>
+      <label for="message">Message</label>
+      <textarea name="message" id="message" rows="5" maxlength="900" required></textarea>
+      <p>Keep payment details out of your message. Review the draft in your email app before sending.</p>
+      <button class="button">Open email app <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p role="status" id="mail-status"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Helping Hands · Razorpay test project</span>
+    <span>Designed by <a href="https://github.com/listenmudasir">Mudasir Hussain Bhat</a></span>
+  </div>
+</footer>
+</body>
 </html>

@@ -1,53 +1,66 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-	<title>Donate to Needy Ones</title>
-  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Helping Hands, a demonstration of a donation website for Hyderabad using Razorpay in test mode.">
+  <title>Home · Helping Hands</title>
+  <link rel="icon" href="images/mark.svg">
   <link rel="stylesheet" href="style.css">
-  <style>
-    pre {
-      font-size:25px;
-    }
-    pre a {
-      text-decoration:none;
-    }
-  </style>
+  <script defer src="site.js"></script>
 </head>
 <body>
-<div class="grid-container" id="container">
-  <div class="item1">
-
-    <div><span>Helping Hands</span></div>
-    <img src="images/abc.jpg" width="150" height="50">
-
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="index.html"><img width="46" height="45" src="images/mark.svg" alt="">Helping Hands</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="More_Pages/about.html">About us</a><a href="More_Pages/contact.html">Contact</a></nav>
+  <a class="button compact" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Donate</a>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="copy">
+      <div class="eyebrow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.6"/></svg> Hyderabad, India</div>
+      <h1 id="title">Small acts.<br>Brighter <span>days.<svg viewBox="0 0 220 23" aria-hidden="true"><path fill="#ffbc39" d="M1 18Q67 -6 214 6Q220 9 216 12Q105 8 4 23Z"/></svg></span></h1>
+      <p>Helping Hands brings people together to support children and families in need across Hyderabad.</p>
+      <div class="actions">
+        <a class="button" href="#donate"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C-9 8 6 -2 12 7 18 -2 33 8 12 21Z"/></svg> Donate now</a>
+        <a class="text-link" href="More_Pages/about.html">Our story <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="note">Razorpay test mode · No real money is transferred</div>
+      <section id="donate" aria-label="Test donation" tabindex="-1">
+        <h2>Try a test donation</h2>
+        <p>Use test details only. Razorpay will open the demo checkout.</p>
+        <form id="checkout"></form>
+        <p id="status" role="status"></p>
+        <noscript>Enable JavaScript to load the test button.</noscript>
+        <a href="#main" class="cancel">Close</a>
+      </section>
+    </div>
+    <img class="art" fetchpriority="high" src="images/kite.webp" alt="Two children flying a red kite above the rooftops of Hyderabad">
+  </section>
+  <section class="band" aria-label="Explore Helping Hands">
+    <div class="wrap choices">
+      <a href="More_Pages/about.html"><img src="images/sprout.svg" alt=""><span><strong>Our mission</strong>Learn about Helping Hands</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <button type="button" id="share" aria-haspopup="dialog"><img src="images/plane.svg" alt=""><span><strong>Spread the word</strong>Share this page with a friend</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <a href="More_Pages/contact.html"><img src="images/letter.svg" alt=""><span><strong>Get in touch</strong>Send us a message</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+  <dialog aria-labelledby="share-title">
+    <h2 id="share-title">Share Helping Hands</h2>
+    <label for="address">Page link</label>
+    <input readonly id="address">
+    <div class="actions">
+      <button type="button" class="button" id="copy">Copy link</button>
+      <form method="dialog"><button class="cancel">Close</button></form>
+    </div>
+    <p role="status" id="copy-status"></p>
+  </dialog>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Helping Hands · Razorpay test project</span>
+    <span>Designed by <a href="https://github.com/listenmudasir">Mudasir Hussain Bhat</a></span>
   </div>
-  <div class="item2">
-    <button name="home" style="background-color: #666;" >Home</button>
-  	<button name="abt"><a href="More_Pages/about.html">About Us</a></button>
-    <button name="contact"><a href="More_Pages/contact.html">Contact</a> </button>
-  </div>
-  <div class="item3">
-  	<h1>Donate for a Cause</h1>
-    <p>
-      “"Do your little bit of good where you are; it’s those little bits of good put together that overwhelm the world."<br><br>–<b>Desmond Tutu</b>
-    </p><br>
-    <form>
-      <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_GaIl3k4bWxETSQ" async> </script> </form>
-    </form>
-  </div>  
-  <div class="item4">
-    <img src="images/abc.jpg" width="150" height="50">
-  </div>
-  <div class="item6"><br>
-    <a href="" class="btn">About Us</a>
-    <a href="" class="btn">Mission</a>
-    <a href="" class="btn">Contact Us</a>
-    <a href="" class="btn">Privacy Policy</a><br><br>
-    <span class="DaD" >Designed by</span><br><br>
-    <span class="myName"><a href="#">Mudasir Hussain Bhat</a></span>
-  </div>
-</div>
+</footer>
 </body>
 </html>
